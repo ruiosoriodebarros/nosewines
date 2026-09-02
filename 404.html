@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<title>NO SÉ!</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<script>
+/* Encaminha os links antigos (.html) para os novos endereços limpos. */
+(function () {
+  var map = {
+    "/index.html": "/inicio/",
+    "/loja.html": "/loja/",
+    "/manifesto.html": "/manifesto/",
+    "/vinho.html": "/vinho/"
+  };
+  var p = location.pathname.replace(/\/+$/, "") || "/";
+  location.replace(map[p] || "/inicio/");
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=/inicio/">
+</head>
+<body>
+<p>Página movida. <a href="/inicio/">Voltar ao início</a>.</p>
+</body>
+</html>
