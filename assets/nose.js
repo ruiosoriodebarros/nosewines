@@ -86,12 +86,7 @@ function toggleCart(open) {
 
 function checkout() {
   if (!cart.length) return;
-  var lines = cart.map(function (l) {
-    var p = byId(l.id);
-    return l.qty + "× " + p.name + " (" + p.variant + ") - " + eur(p.price * l.qty);
-  }).join("%0D%0A");
-  location.href = "mailto:ola@nose.pt?subject=Encomenda No Sé!&body=Olá!%0D%0A%0D%0AQuero encomendar:%0D%0A" +
-    lines + "%0D%0A%0D%0ATotal: " + eur(cartTotal()) + "%0D%0A%0D%0ANome:%0D%0AMorada:%0D%0ATelefone:";
+  location.href = "/checkout/";
 }
 
 /* Cesto sincronizado entre separadores abertos */
