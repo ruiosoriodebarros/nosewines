@@ -181,18 +181,21 @@ body.hero-top nav.main a.active{color:var(--cru)}
 }
 .hero-in{
   position:relative;z-index:2;color:var(--cru);max-width:1000px;
-  padding:calc(var(--header-h, 112px) + 5rem) 1.5rem 7rem;
+  /* Em baixo: espaço para o "Descer" (~7rem) + folga para os botões. */
+  padding:calc(var(--header-h, 112px) + 5rem) 1.5rem 10.5rem;
 }
 .hero-eyebrow{
   font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;font-weight:600;
   color:rgba(244,237,220,.8);margin-bottom:2rem;
 }
+/* Wordmark do hero: o próprio logótipo (PNG transparente, cor creme). */
 .wordmark{
-  font-family:var(--serif);font-weight:300;
-  font-size:clamp(4rem,12vw,10rem);line-height:.92;letter-spacing:.01em;
-  text-shadow:0 6px 40px rgba(36,28,21,.35);
+  width:clamp(170px,20vw,260px);margin:0 auto;line-height:0;
+  filter:drop-shadow(0 6px 30px rgba(36,28,21,.35));
 }
-.wordmark .bang{color:#E8B4BC}
+/* O "SÉ!" é a parte mais pesada e fica à direita na imagem: puxar um pouco
+   para a esquerda para que fique centrado com o texto de cima e de baixo. */
+.wordmark img{display:block;width:100%;height:auto;transform:translateX(-4.8%)}
 .hero-sub{
   font-family:var(--serif);font-style:italic;font-weight:300;
   font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.5;
@@ -239,6 +242,47 @@ body.hero-top nav.main a.active{color:var(--cru)}
   font-family:var(--sans);font-weight:700;font-size:8.5px;letter-spacing:2.4px;fill:var(--bordo);
 }
 .band-cta{margin-top:2.6rem}
+
+/* ---------- Os vinhos (início): as três garrafas ----------
+   A foto tem fundo branco; com multiply o branco passa a areia e as
+   garrafas ficam "pousadas" na página, sem caixa à volta. */
+.trio{
+  background:var(--areia);padding:8rem 2rem 7rem;
+  border-bottom:1px solid var(--linha);
+}
+.trio-in{max-width:1180px;margin:0 auto}
+.trio .sec-head{margin-bottom:2.5rem}
+.trio-lead{margin:1.6rem auto 0}
+.trio-fig{margin:0 auto;max-width:1100px}
+.trio-fig img{
+  display:block;width:100%;height:auto;mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 72% 80% at 50% 52%,#000 70%,transparent 100%);
+          mask-image:radial-gradient(ellipse 72% 80% at 50% 52%,#000 70%,transparent 100%);
+}
+/* Três colunas com o centro por baixo de cada garrafa (a 23%, 50% e 77%
+   da largura da foto): 3 colunas iguais numa caixa de 81,6%. */
+.trio-lista{
+  list-style:none;display:grid;grid-template-columns:repeat(3,1fr);
+  width:81.6%;max-width:calc(1100px * .816);margin:1.2rem auto 0;text-align:center;
+}
+.trio-lista li::before{
+  content:"";display:block;width:34px;height:3px;border-radius:2px;
+  background:var(--cor);margin:0 auto 1.1rem;
+}
+.trio-n{display:block;font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.2}
+.trio-d{
+  display:block;margin-top:.45rem;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:600;color:var(--bordo);
+}
+.trio-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:4rem}
+@media(max-width:760px){
+  .trio{padding:5rem 1.25rem 4.5rem}
+  .trio-lista{width:100%}
+  .trio-n{font-size:1.1rem}
+  .trio-d{font-size:.56rem;letter-spacing:.12em}
+  .trio-ctas{flex-direction:column;align-items:center}
+  .trio-ctas .btn{width:100%;max-width:300px;text-align:center}
+}
 
 /* ---------- Secções ---------- */
 .sec{padding:8rem 2rem}
@@ -290,6 +334,38 @@ body.hero-top nav.main a.active{color:var(--cru)}
 .hero .crumb a:hover{opacity:1}
 .hero-mid .page-title{color:var(--cru);text-shadow:0 4px 30px rgba(36,28,21,.4)}
 .hero-mid .hero-sub{margin-bottom:0}
+
+/* ---------- O Vinho: fundo animado em três faixas de líquido ----------
+   A mesma textura de água, recolorida para cada vinho e tornada contínua
+   (as bordas fundem-se umas nas outras), para repetir sem costura. Sobe devagar,
+   como no componente original; o véu .hero-scrim mantém o texto legível. */
+/* Cortes na diagonal: cada faixa ocupa a área toda e é recortada com
+   clip-path; a pequena folga entre polígonos deixa ver um fio escuro. */
+.liquidos{position:absolute;inset:0;background:var(--bordo-deep)}
+/* Faixas mais transparentes sobre o fundo escuro: as cores ficam mais
+   calmas e o texto creme à frente destaca-se. */
+.liquidos .liquido{opacity:.62}
+.liquido{
+  position:absolute;inset:0;display:block;
+  /* Textura quadrada com --t de lado, à escala do ecrã; --x desfasa as
+     três faixas para não mostrarem o mesmo desenho. */
+  --t:max(60vw,110vh);
+  background-size:var(--t) var(--t);background-repeat:repeat;
+  background-position-x:var(--x,0);
+  animation:liquido-sobe var(--vel,60s) linear infinite;
+}
+@keyframes liquido-sobe{from{background-position-y:0}to{background-position-y:calc(-1 * var(--t))}}
+.liquido--rose{background-image:url("/assets/img/liquido-rose.webp?v=2");--vel:60s;--x:0}
+.liquido--tinto{background-image:url("/assets/img/liquido-tinto.webp?v=2");--x:21vw;--vel:70s;animation-delay:-20s}
+.liquido--branco{background-image:url("/assets/img/liquido-branco.webp?v=2");--x:47vw;--vel:64s;animation-delay:-40s}
+.liquido--rose{clip-path:polygon(0 0,39.8% 0,26.8% 100%,0 100%)}
+.liquido--tinto{clip-path:polygon(40.2% 0,73.8% 0,60.8% 100%,27.2% 100%)}
+.liquido--branco{clip-path:polygon(74.2% 0,100% 0,100% 100%,61.2% 100%)}
+@media(prefers-reduced-motion:reduce){.liquido{animation:none}}
+/* Véu mais leve aqui, para as cores dos vinhos se lerem fiéis. */
+.liquidos ~ .hero-scrim{
+  background:linear-gradient(180deg,rgba(36,28,21,.50) 0%,rgba(36,28,21,.10) 38%,rgba(36,28,21,.18) 60%,rgba(36,28,21,.62) 100%);
+}
 
 /* ---------- Cabeçalho de página interior (fallback, sem arte) ---------- */
 .page-head{
@@ -566,7 +642,7 @@ body.cart-open .drawer{transform:none}
   .announce{font-size:.6rem;letter-spacing:.14em;padding:.6rem .9rem}
 
   /* --- Hero --- */
-  .hero-in{padding:calc(var(--header-h, 112px) + 2.5rem) 1.25rem 5.5rem}
+  .hero-in{padding:calc(var(--header-h, 112px) + 2.5rem) 1.25rem 9rem}
   .hero-eyebrow{font-size:.62rem;letter-spacing:.2em;margin-bottom:1.3rem}
   .hero-sub{margin:1.5rem auto 2.2rem}
   .hero-ctas{flex-direction:column;align-items:center;gap:.8rem}
