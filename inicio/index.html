@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png?v=3">
-<link rel="stylesheet" href="/assets/nose.css?v=19">
+<link rel="stylesheet" href="/assets/nose.css?v=21">
 </head>
 <body>
 
@@ -34,12 +34,23 @@
 <main>
 
 <!-- HERO: a planície, em imagem inteira -->
-<section class="hero" id="top">
-  <img class="hero-bg" src="/assets/img/planicie.svg" alt="A planície alentejana ao entardecer, com renques de vinha e sobreiros ao longe">
+<section class="hero hero--video" id="top">
+  <!-- TESTE: vídeo no lugar da ilustração (versão anterior em _backup-nose-site) -->
+  <video class="hero-bg hero-video" autoplay muted loop playsinline preload="auto"
+         poster="/assets/video/inicio-poster.jpg" aria-hidden="true">
+    <source src="/assets/video/inicio.mp4" type="video/mp4">
+  </video>
+  <script>
+    /* Quem pediu menos movimento no sistema vê só a imagem parada. */
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var hv = document.currentScript.previousElementSibling;
+      hv.removeAttribute("autoplay"); hv.pause();
+    }
+  </script>
   <div class="hero-scrim"></div>
   <div class="hero-in">
     <p class="hero-eyebrow">DOC Alentejo</p>
-    <h1 class="wordmark"><img src="/assets/img/logo-nose.png" alt="No Sé!" width="336" height="301"></h1>
+    <h1 class="wordmark">NO SÉ<span class="bang">!</span></h1>
     <p class="hero-sub">No Sé! se vai correr bem. Sei que é feito com vontade, coragem e coração.</p>
     <div class="hero-ctas">
       <a class="btn btn-claro-solid" href="/vinho/">Conhecer o vinho</a>

@@ -173,6 +173,11 @@ body.hero-top nav.main a.active{color:var(--cru)}
   margin-top:calc(-1 * var(--header-h, 112px));
 }
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Vídeo de dia (céu azul claro): véu mais escuro para o logótipo e o texto
+   creme se lerem bem. */
+.hero--video .hero-scrim{
+  background:linear-gradient(180deg,rgba(36,28,21,.62) 0%,rgba(36,28,21,.42) 40%,rgba(36,28,21,.50) 65%,rgba(36,28,21,.78) 100%);
+}
 /* Véu escuro. Ligeiro a meio (o horizonte foi baixado no SVG, por isso o
    wordmark assenta no céu limpo) e denso em baixo, para os botões lerem. */
 .hero-scrim{
@@ -188,14 +193,12 @@ body.hero-top nav.main a.active{color:var(--cru)}
   font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;font-weight:600;
   color:rgba(244,237,220,.8);margin-bottom:2rem;
 }
-/* Wordmark do hero: o próprio logótipo (PNG transparente, cor creme). */
 .wordmark{
-  width:clamp(170px,20vw,260px);margin:0 auto;line-height:0;
-  filter:drop-shadow(0 6px 30px rgba(36,28,21,.35));
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(4rem,12vw,10rem);line-height:.92;letter-spacing:.01em;
+  text-shadow:0 6px 40px rgba(36,28,21,.35);
 }
-/* O "SÉ!" é a parte mais pesada e fica à direita na imagem: puxar um pouco
-   para a esquerda para que fique centrado com o texto de cima e de baixo. */
-.wordmark img{display:block;width:100%;height:auto;transform:translateX(-4.8%)}
+.wordmark .bang{color:#E8B4BC}
 .hero-sub{
   font-family:var(--serif);font-style:italic;font-weight:300;
   font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.5;
