@@ -226,7 +226,7 @@ body.hero-top nav.main a.active{color:var(--cru)}
 .band.escura{background:var(--bordo);color:var(--cru)}
 .band.escura .eyebrow{color:rgba(244,237,220,.7)}
 .band.escura .rule{background:var(--cru);opacity:.4}
-.band.areia{background:var(--areia);background-image:var(--azulejo);background-size:48px 48px}
+.band.areia{background:var(--areia)}
 @media(max-width:980px){
   .band{grid-template-columns:1fr;min-height:0}
   .band-media{min-height:58vh}
