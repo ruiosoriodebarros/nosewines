@@ -50,7 +50,7 @@
       row.innerHTML =
         '<img src="' + p.img + '" alt="">' +
         '<div class="co-line-t"><p>' + p.name + '</p>' +
-          '<span>' + p.variant + ' · ' + l.qty + '×</span></div>' +
+          '<span>' + lineLabel(p, l) + ' · ' + l.qty + '×</span></div>' +
         '<span class="co-line-p">' + money(p.price * l.qty) + '</span>';
       itemsBox.appendChild(row);
     });

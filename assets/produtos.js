@@ -6,8 +6,10 @@ const PRODUCTS = [
   {id:"cap-bordo", name:"Boné No Sé!", variant:"Bordô", price:12.99, cat:"bones", img:"/assets/img/cap-bordo.jpg"},
   {id:"cap-rosa", name:"Boné No Sé!", variant:"Rosa", price:12.99, cat:"bones", img:"/assets/img/cap-rosa.jpg"},
   /* Polos — 19,99 € */
-  {id:"polo-verde", name:"Polo No Sé!", variant:"Verde", price:19.99, cat:"roupa", img:"/assets/img/polo-verde.jpg"},
-  {id:"polo-bordo", name:"Polo No Sé!", variant:"Bordô", price:19.99, cat:"roupa", img:"/assets/img/polo-bordo.jpg"},
+  {id:"polo-verde", name:"Polo No Sé!", variant:"Verde", price:19.99, cat:"roupa", img:"/assets/img/polo-verde.jpg", sizes:["S","M","L"]},
+  {id:"polo-bordo", name:"Polo No Sé!", variant:"Bordô", price:19.99, cat:"roupa", img:"/assets/img/polo-bordo.jpg", sizes:["S","M","L"]},
   /* T-shirt — 15,99 € */
-  {id:"tshirt", name:"T-shirt No Sé!", variant:"Branco", price:15.99, cat:"roupa", img:"/assets/img/tshirt.jpg"}
+  {id:"tshirt", name:"T-shirt No Sé!", variant:"Branco", price:15.99, cat:"roupa", img:"/assets/img/tshirt.jpg", sizes:["S","M","L"]},
+  /* Sweat — 32,99 € */
+  {id:"sweat-cinzento", name:"Sweat No Sé!", variant:"Cinzento", price:32.99, cat:"roupa", img:"/assets/img/sweat-no-se.jpg?v=2", sizes:["S","M","L"]}
 ];

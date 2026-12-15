@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png?v=3">
-<link rel="stylesheet" href="/assets/nose.css?v=27">
+<link rel="stylesheet" href="/assets/nose.css?v=31">
 </head>
 <body>
 
@@ -33,17 +33,23 @@
 
 <main>
 
-<section class="hero hero-mid">
-  <!-- Três faixas de tecido a ondular: verde, areia e bordô (as cores do merch) -->
-  <div class="tecidos" role="img" aria-label="Três faixas de tecido a ondular: verde, areia e bordô">
-    <span class="tecido tecido--verde"></span>
-    <span class="tecido tecido--areia"></span>
-    <span class="tecido tecido--bordo"></span>
-  </div>
+<section class="hero hero-mid hero--video">
+  <!-- Vídeo do estendal no lugar da animação "Do ? ao !" (versão anterior em nose-site2-backup) -->
+  <video class="hero-bg hero-video" autoplay muted loop playsinline preload="auto"
+         poster="/assets/video/loja-poster.jpg" style="object-position:50% 62%" aria-hidden="true">
+    <source src="/assets/video/loja.mp4?v=2" type="video/mp4">
+  </video>
+  <script>
+    /* Quem pediu menos movimento no sistema não vê o vídeo a correr. */
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var lv = document.currentScript.previousElementSibling;
+      lv.removeAttribute("autoplay"); lv.pause();
+    }
+  </script>
   <div class="hero-scrim"></div>
   <div class="hero-in">
     <p class="crumb"><a href="/inicio/">Início</a><i>/</i>Loja</p>
-    <h1 class="page-title">O vinho já está no copo.<br>A atitude também se veste.</h1>
+    <h1 class="page-title">A atitude já se veste.</h1>
     <p class="hero-sub">Para levar a atitude No Sé! para lá da mesa.</p>
   </div>
 </section>
@@ -63,7 +69,7 @@
   <div class="next-in">
     <div>
       <p class="next-l">A seguir</p>
-      <p class="next-t">E o vinho? Está a caminho.</p>
+      <p class="next-t">E o vinho? Já saiu. Falta abri-lo.</p>
     </div>
     <a class="btn btn-solid" href="/vinho/">Conhecer o vinho</a>
   </div>
@@ -117,7 +123,7 @@
   </div>
 </aside>
 
-<script src="/assets/produtos.js"></script>
-<script src="/assets/nose.js"></script>
+<script src="/assets/produtos.js?v=32"></script>
+<script src="/assets/nose.js?v=29"></script>
 </body>
 </html>

@@ -125,7 +125,7 @@ body.hero-top header .header-l{color:var(--cru)}
 body.hero-top header .cart-btn{border-color:rgba(244,237,220,.5)}
 body.hero-top header .cart-btn:hover{background:var(--cru);color:var(--bordo-deep);border-color:var(--cru)}
 body.hero-top header nav.main a::after{background:var(--cru)}
-body.hero-top .logo .bang{color:#E8B4BC}
+body.hero-top .logo .bang{color:inherit}
 
 .header-in{
   max-width:1320px;margin:0 auto;padding:1.35rem 2rem 1.1rem;
@@ -198,7 +198,7 @@ body.hero-top nav.main a.active{color:var(--cru)}
   font-size:clamp(4rem,12vw,10rem);line-height:.92;letter-spacing:.01em;
   text-shadow:0 6px 40px rgba(36,28,21,.35);
 }
-.wordmark .bang{color:#E8B4BC}
+.wordmark .bang{color:inherit}
 .hero-sub{
   font-family:var(--serif);font-style:italic;font-weight:300;
   font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.5;
@@ -738,7 +738,15 @@ body.cart-open .drawer{transform:none}
   /* --- Loja: os filtros partiam-se com "Praia & Extras" sozinho --- */
   .filters{gap:1rem 1.4rem;margin-bottom:3rem}
   .filter{font-size:.64rem;letter-spacing:.14em}
-  .grid{gap:2.8rem 1.5rem}
+  /* Dois artigos por linha no telemóvel */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem .9rem}
+  .card-img{margin-bottom:.9rem}
+  .card-body{gap:.25rem}
+  .card-name{font-size:1rem}
+  .card-var{font-size:.58rem;letter-spacing:.14em}
+  .card-foot{margin-top:.7rem;gap:.7rem}
+  .price{font-size:1rem}
+  .add{width:100%;padding:.7rem .4rem;font-size:.6rem;letter-spacing:.12em}
 
   /* --- Fecho de página --- */
   .next-in{padding:3.5rem 1.5rem;flex-direction:column;align-items:flex-start}
@@ -877,4 +885,95 @@ body.cart-open .drawer{transform:none}
 @media(max-width:560px){
   .checkout-sec{padding:2.5rem 1.25rem 4.5rem}
   .co-two{grid-template-columns:1fr}
+}
+
+/* O Vinho: ficha numa só coluna, centrada, chave por cima do valor */
+.ficha--centro{grid-template-columns:1fr;max-width:28em}
+.ficha--centro .ficha-l{flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.ficha--centro .ficha-v{text-align:center}
+.ficha--centro .ficha-l:last-child{border-bottom:0}
+
+/* ---------- Loja: "Do ? ao !" (assets/duvidas.js) ----------
+   Fundo bordô profundo, com uma luz suave em cima; os sinais são
+   desenhados num canvas por cima. */
+.duvidas{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#5A2230 0%,var(--bordo-deep) 52%,#22080E 100%)}
+.duvidas::after{content:"";position:absolute;inset:0;background-image:var(--grao);opacity:.9;pointer-events:none}
+.duvidas canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.duvidas ~ .hero-scrim{
+  background:linear-gradient(180deg,rgba(36,28,21,.45) 0%,rgba(36,28,21,.05) 36%,rgba(36,28,21,.25) 62%,rgba(36,28,21,.6) 100%);
+}
+
+/* Verificação de idade (18+) */
+body.idade-on{overflow:hidden}
+.idade{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;background:rgba(36,28,21,.82);backdrop-filter:blur(6px)}
+.idade[hidden]{display:none}
+.idade-box{background:var(--cru);background-image:var(--grao);max-width:30rem;width:100%;padding:3rem 2.2rem;text-align:center}
+.idade-box .logo{display:block;font-size:2.2rem;margin-bottom:1.6rem}
+.idade-t{font-family:var(--serif);font-weight:300;font-size:1.9rem;line-height:1.2}
+.idade-s{margin-top:1rem;opacity:.75}
+.idade-btns{display:flex;gap:.8rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.idade-btns[hidden],.idade-nao[hidden]{display:none}
+.idade-nao{margin-top:2rem;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+
+/* ---------- Janela de produto (tamanho + quantidade) ---------- */
+.card-img,.card-name{cursor:pointer}
+body.prod-open{overflow:hidden}
+.prod{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.prod[hidden]{display:none}
+.prod-bg{position:absolute;inset:0;background:rgba(36,28,21,.6);animation:prod-fade .25s ease}
+.prod-box{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(880px,100%);
+  max-height:calc(100vh - 3rem);overflow:auto;
+  background:var(--cru);background-image:var(--grao);
+  box-shadow:0 30px 80px rgba(36,28,21,.3);animation:prod-in .32s cubic-bezier(.2,.7,.3,1);
+}
+.prod-close{
+  position:absolute;top:.6rem;right:.8rem;z-index:1;background:transparent;border:0;
+  font-size:2rem;line-height:1;color:var(--tinta);opacity:.6;padding:.2rem .4rem;
+}
+.prod-close:hover{opacity:1}
+/* A peça aparece sempre inteira: a foto encaixa (contain) e o fundo do quadro
+   tem a mesma cor tostada do fundo das fotos, para as margens não se notarem. */
+.prod-img{background:#C9B8A4;aspect-ratio:2/3;max-height:calc(100vh - 3rem);display:flex}
+.prod-img img{width:100%;height:100%;object-fit:contain}
+.prod-info{padding:3rem 2.6rem;display:flex;flex-direction:column;justify-content:center}
+.prod-var{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(36,28,21,.5);font-weight:600}
+.prod-name{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.2;margin-top:.4rem}
+.prod-price{font-family:var(--serif);font-size:1.3rem;margin-top:.6rem}
+.prod-label{
+  font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  margin:2rem 0 .8rem;
+}
+.prod-sizes[hidden]{display:none}
+.prod-size-btns{display:flex;gap:.6rem}
+.prod-size{
+  width:3.2rem;height:3.2rem;background:transparent;border:1px solid var(--linha);
+  font-size:.85rem;font-weight:600;color:var(--tinta);transition:background .2s,color .2s,border-color .2s;
+}
+.prod-size:hover{border-color:var(--tinta)}
+.prod-size.on{background:var(--tinta);color:var(--cru);border-color:var(--tinta)}
+.prod-erro{color:var(--bordo);font-size:.85rem;min-height:1.4em;margin-top:.5rem}
+.prod-erro:empty{min-height:0;margin:0}
+.prod-qty{display:flex;align-items:center;gap:1rem}
+.prod-qty button{
+  width:2.6rem;height:2.6rem;border:1px solid var(--linha);background:transparent;
+  font-size:1.1rem;line-height:1;color:var(--tinta);transition:background .2s,color .2s;
+}
+.prod-qty button:hover:not(:disabled){background:var(--tinta);color:var(--cru)}
+.prod-qty button:disabled{opacity:.35;cursor:default}
+.prod-qty span{font-size:1.05rem;min-width:1.6em;text-align:center}
+.prod-add{margin-top:2.4rem;width:100%;text-align:center}
+@keyframes prod-fade{from{opacity:0}}
+@keyframes prod-in{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.prod-bg,.prod-box{animation:none}}
+@media(max-width:760px){
+  .prod{padding:0;align-items:flex-end}
+  .prod-box{grid-template-columns:1fr;max-height:100vh}
+  .prod-img{aspect-ratio:auto;height:46vh;max-height:none}
+  .prod-info{padding:1.8rem 1.5rem 2rem}
+  .prod-name{font-size:1.6rem}
+  .prod-label{margin:1.4rem 0 .7rem}
+  .prod-add{margin-top:1.8rem}
 }
